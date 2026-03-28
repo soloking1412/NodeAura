@@ -1,0 +1,32 @@
+{
+  "name": "@nodeaura/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "android": "react-native run-android",
+    "ios": "react-native run-ios",
+    "start": "react-native start",
+    "build:android": "cd android && ./gradlew assembleRelease",
+    "build:ios": "react-native build-ios --configuration Release"
+  },
+  "dependencies": {
+    "@nodeaura/shared": "*",
+    "@react-native-async-storage/async-storage": "^1.21.0",
+    "@react-native-community/netinfo": "^11.1.0",
+    "ethers": "^6.9.0",
+    "next": "^16.2.1",
+    "react": "18.2.0",
+    "react-native": "^0.84.1",
+    "react-native-background-actions": "^4.0.1",
+    "react-native-device-info": "^10.11.0",
+    "react-native-fetch-api": "^3.0.0",
+    "react-native-linear-gradient": "^2.8.3",
+    "socket.io-client": "^4.6.0"
+  },
+  "devDependencies": {
+    "@tsconfig/react-native": "^3.0.0",
+    "@types/react": "^18.2.0",
+    "@types/react-native": "^0.73.0",
+    "typescript": "^5.0.0"
+  }
+}

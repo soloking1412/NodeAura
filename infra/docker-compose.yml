@@ -1,0 +1,52 @@
+version: '3.9'
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: nodeaura
+      POSTGRES_USER: nodeaura
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  gateway:
+    build: ../apps/gateway
+    ports:
+      - "3001:3001"
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - PEAQ_RPC_URL=${PEAQ_RPC_URL}
+      - IPQS_API_KEY=${IPQS_API_KEY}
+      - DEPLOYER_PRIVATE_KEY=${DEPLOYER_PRIVATE_KEY}
+      - REWARDS_CONTRACT_ADDRESS=${REWARDS_CONTRACT_ADDRESS}
+      - AURA_BOOTSTRAP_PRICE_USD=${AURA_BOOTSTRAP_PRICE_USD}
+      - GATEWAY_PORT=3001
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped
+
+  api:
+    build: ../apps/api
+    ports:
+      - "3002:3002"
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
+      - IPQS_API_KEY=${IPQS_API_KEY}
+      - API_PORT=3002
+    depends_on:
+      - postgres
+      - gateway
+    restart: unless-stopped
+
+volumes:
+  pgdata:

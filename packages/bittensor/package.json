@@ -1,0 +1,21 @@
+{
+  "name": "@nodeaura/bittensor",
+  "version": "1.0.0",
+  "description": "NodeAura Bittensor subnet validator — TypeScript scoring layer",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/SubnetValidator.ts"
+  },
+  "dependencies": {
+    "@nodeaura/shared": "*",
+    "pg": "^8.11.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/pg": "^8.10.0",
+    "typescript": "^5.3.0",
+    "ts-node": "^10.9.0"
+  }
+}
